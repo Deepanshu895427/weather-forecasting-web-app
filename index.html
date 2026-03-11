@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather — Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Logo" class="logo">
+      <span class="brand-name">Weatherly</span>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#" class="active">Home</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+      <a href="#" class="btn-login">Login</a>
+    </nav>
+    <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Know your weather — instantly</h1>
+      <p class="subtitle">Click the button below to fetch your location and current weather using OpenWeather.</p>
+
+      <div class="controls">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button id="getWeatherBtn" class="primary">Get My Location Weather</button>
+
+          <label class="inline-control">
+            <input id="autoUpdateToggle" type="checkbox">
+            Auto-update
+          </label>
+
+          <label class="inline-control">
+            Interval:
+            <select id="updateInterval">
+              <option value="1800000">30 minutes</option>
+              <option value="3600000" selected>60 minutes</option>
+            </select>
+          </label>
+
+          <label class="inline-control">
+            <input id="soundAlert" type="checkbox">
+            Sound Alert
+          </label>
+        </div>
+        <small class="hint">Make sure you allow location access when prompted.</small>
+      </div>
+
+      <div id="weatherCard" class="weather-card hidden" aria-live="polite">
+        <div class="weather-header">
+          <div>
+            <h2 id="city">—</h2>
+            <p id="desc">—</p>
+          </div>
+          <img id="icon" src="" alt="" />
+        </div>
+
+        <div class="weather-body">
+          <div class="stat">
+            <div class="label">Temperature</div>
+            <div id="temp" class="value">— °C</div>
+          </div>
+          <div class="stat">
+            <div class="label">Feels Like</div>
+            <div id="feels" class="value">— °C</div>
+          </div>
+          <div class="stat">
+            <div class="label">Humidity</div>
+            <div id="humidity" class="value">— %</div>
+          </div>
+          <div class="stat">
+            <div class="label">Wind Speed</div>
+            <div id="wind" class="value">— m/s</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety Suggestion Card -->
+      <div id="safetyCard" class="safety-card hidden" aria-live="polite">
+        <div class="safety-header">
+          <strong id="safetyTitle">Safety Alert</strong>
+          <span id="nextUpdate">Next update in: —</span>
+        </div>
+        <p id="safetyMessage">—</p>
+        <div id="safetyDetails" class="safety-details">—</div>
+      </div>
+
+      <div id="error" class="error hidden"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Made with ♥ — Professional demo • Replace <code>Vijay Taate</code></small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
